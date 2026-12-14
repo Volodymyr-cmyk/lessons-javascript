@@ -19,6 +19,122 @@ function showSuccess(input, errorId) {
     document.querySelector(errorId).textContent = "";
     return false;
 }
+// showError(username, "#username-error", "text");
+function validateUsername(){
+    if (username.value.trim().length < 2){
+        return showError(username, "#username-error", 'Введіть мінімум 2 символи');
+    }
+    return showError(username, "#username-error");
+}
 
+function validateEmail(){
+    if (email.value.trim() === "" || !email.checkValidity()){
+        return showError(email, "#email-error", "Введіть правильну пошту")
+    }
+    return showSuccess(email, "#email-error");
+}
+
+function validatePassword(){
+    if (password.value.trim().length < 8){
+        return showError(password, "#password-error", 'Пароль мінімум 8 символів')
+    }
+    return showSuccess(password, "#password-error");
+}
+
+function validateConfirmPassword(){
+    if (confirmPassword.value === "" || confirmPassword.value !== password.value){
+        return showError(confirmPassword, "confirm-error", "Паролі не збігаються")
+    }
+    return showSuccess(confirmPassword, "#confirm-error");
+}
+
+function validateTerms(){
+    if (!terms.checked){
+        return showError(terms, "#terms-error", "Необхідно погодитись з умовами");
+    }
+    return showSuccess(terms, "#terms-error");
+}
+
+form.addEventListener('submit', function(event){
+    event.preventDefault();
+    result.textContent = '';
+
+    let nameOk = validateUsername();
+    let emailOk = validateEmail();
+    let passwordOk = validatePassword();
+    let confirmOk = validateConfirmPassword();
+    let termsOk = validateTerms();
+
+    if (nameOk && emailOk && passwordOk && confirmOk && termsOk){
+        result.textContent = `Вітаємо, ${username.value.trim()}! Форму успішно заповнено`;
+    }
+    else {
+        form.querySelector(".invalid").focus()
+    }
+
+});
+username.addEventListener('input', function(event){
+    result.textContent = "";
+    validateUsername();
+})
+email.addEventListener('input', function(event){
+    result.textContent = "";
+    validateEmail();
+})
+password.addEventListener('input', function(event){
+    result.textContent = "";
+    validatePassword();
+    if (confirmPassword.value !== '' || confirmPassword.classList.contains('invalid')){
+        validateConfirmPassword()
+    }
+})
+confirmPassword.addEventListener('input', function(event){
+    result.textContent = "";
+    validateConfirmPassword();
+})
+terms.addEventListener('input', function(event){
+    result.textContent = "";
+    validateTerms();
+})
+let togglePassword = document.querySelector('#toggle-password');
+
+togglePassword.addEventListener('click', function(){
+    if (password.type === 'password'){
+        password.type = 'text';
+
+    }else {
+        password.type = 'password';
+
+    }
+})
+let strengthBar = document.querySelector('#strength-bar');
+let strengthText = document.querySelector('#strength-text');
+
+function updateStrength(){
+    let value = password.value;
+    let hasDigit = false;
+    for (let char of value) {
+        if ("0123456789".includes(char)){
+            hasDigit = true;
+        }
+    }
+    if (value.length === 0){
+        strengthBar.style.width = "0%";
+        strengthText.textContent = 'Надійність пароля';
+    }else if(value.length < 8) {
+        strengthBar.style.width = "33%"
+        strengthText.textContent = "слабкий"
+        strengthBar.style.backgroundColor = "#fb7185";
+    }else if(value.length < 12 || hasDigit){
+        strengthBar.style.width = "66%"
+        strengthText.textContent = "середній"
+        strengthBar.style.backgroundColor = "#d78a2d";
+    }else {
+        strengthBar.style.width = "100%"
+        strengthText.textContent = "надійний"
+        strengthBar.style.backgroundColor = "#95c07d";
+    }
+}
+password.addEventListener('input', updateStrength);
 
 
