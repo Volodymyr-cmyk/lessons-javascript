@@ -2,12 +2,43 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Ukrainian Competitions</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-
+<main class="card">
+    <h1>Ukrainian Competitions</h1>
+    <h2>Реєстрація на конкурс</h2>
+    <p class="brand">Заповніть, будь ласка, форму для того, щоб подати заявку на конкурс</p>
+    <form id="register-form" novalidate>
+        <div class="field">
+            <label for="username">Ім'я користувача</label>
+            <input id="username" type="text" placeholder="Наприклад, Ivan">
+            <small id="username-error" class="error"></small>
+        </div>
+        <div class="field">
+            <label for="email">Електронна пошта</label>
+            <input id="email" type="email" placeholder="name@example.com">
+            <small id="email-error" class="error"></small>
+        </div>
+        <div class="field">
+            <label for="password">Предмет, з якого скадатимете конкурс</label>
+            <input id="password" type="text" placeholder="Наприклад, математика">
+            <small id="password-error" class="error"></small>
+        </div>
+        <div class="field">
+            <label for="confirm-password">Код заявки</label>
+            <input id="confirm-password" type="text" placeholder="Наприклад, UC07">
+            <small id="confirm-error" class="error"></small>
+        </div>
+        <div class="field">
+            <label class="terms"><input id="terms" type="checkbox"> Погоджуюся з умовами навчального прикладу</label>
+            <small id="terms-error" class="error"></small>
+        </div>
+        <button class="submit" type="submit">Зареєструватися</button>
+        <p id="result"></p>
+    </form>
+</main>
 
 <script src="script.js"></script>
 </body>
